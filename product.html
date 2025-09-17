@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Page - Trendkurta</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    .title-section {
+      text-align: center;
+      margin-bottom: 20px;
+      background-image: url('https://via.placeholder.com/1200x200?text=Kurta+Banner');
+      background-size: cover;
+      background-position: center;
+      padding: 40px 20px;
+      color: white;
+    }
+
+    .title-section h1 {
+      font-size: 36px;
+      background: rgba(0,0,0,0.5);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    select, input[type="range"] {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .product h3 {
+      margin: 10px 0;
+    }
+
+    .product p {
+      color: #555;
+    }
+
+    .product button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .add-to-cart {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .buy-now {
+      background-color: #28a745;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="title-section">
+  <img src="https://via.placeholder.com/1200x250?text=Our+Kurta+Collection+Banner" alt="Kurta Banner" style="width: 100%; height: auto; border-radius: 10px;">
+  <h1>Our Kurta Collection</h1>
+</div>
+
+  <div class="filters">
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="wedding">Wedding Collection</option>
+      <option value="new">New Collection</option>
+      <option value="party">Party/Event Kurta</option>
+    </select>
+
+    <div>
+      <label for="priceRange">Max Price: ₹<span id="priceValue">5000</span></label><br>
+      <input type="range" id="priceRange" min="500" max="5000" value="5000" step="100">
+    </div>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <!-- Products will be injected by JavaScript -->
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Royal Wedding Kurta", category: "wedding", price: 4000, image:"wed.jpg" },
+      { id: 2, name: "Classic New Kurta", category: "new", price: 1800, image: "wed 2.jpg" },
+      { id: 3, name: "Festive Party Kurta", category: "party", price: 2500, image: "https://via.placeholder.com/300x400?text=Kurta+3" },
+      { id: 4, name: "Elegant Wedding Kurta", category: "wedding", price: 4200, image: "https://via.placeholder.com/300x400?text=Kurta+4" },
+      { id: 5, name: "Trendy New Arrival", category: "new", price: 2100, image: "https://via.placeholder.com/300x400?text=Kurta+5" },
+      { id: 6, name: "Stylish Party Kurta", category: "party", price: 1900, image: "https://via.placeholder.com/300x400?text=Kurta+6" },
+      { id: 7, name: "Designer Wedding Kurta", category: "wedding", price: 4700, image: "https://via.placeholder.com/300x400?text=Kurta+7" },
+      { id: 8, name: "Fresh New Kurta", category: "new", price: 1600, image: "https://via.placeholder.com/300x400?text=Kurta+8" },
+      { id: 9, name: "Modern Event Kurta", category: "party", price: 2300, image: "https://via.placeholder.com/300x400?text=Kurta+9" },
+      { id: 10, name: "Luxury Wedding Kurta", category: "wedding", price: 5000, image: "https://via.placeholder.com/300x400?text=Kurta+10" }
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const priceRange = document.getElementById('priceRange');
+    const priceValue = document.getElementById('priceValue');
+
+    function renderProducts() {
+      const category = categoryFilter.value;
+      const maxPrice = parseInt(priceRange.value);
+      priceValue.textContent = maxPrice;
+
+      productGrid.innerHTML = '';
+
+      const filteredProducts = products.filter(p => 
+        (category === 'all' || p.category === category) &&
+        p.price <= maxPrice
+      );
+
+      if (filteredProducts.length === 0) {
+        productGrid.innerHTML = '<p>No products found.</p>';
+        return;
+      }
+
+      filteredProducts.forEach(product => {
+        const productEl = document.createElement('div');
+        productEl.className = 'product';
+        productEl.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <p>₹${product.price}</p>
+          <button class="add-to-cart">Add to Cart</button>
+          <button class="buy-now" data-product-id="${product.id}">Buy Now</button>
+        `;
+        productGrid.appendChild(productEl);
+      });
+
+      document.querySelectorAll('.buy-now').forEach(button => {
+        button.addEventListener('click', () => {
+          localStorage.setItem('cartProducts', JSON.stringify(products));
+          window.location.href = 'cart.html';
+        });
+      });
+    }
+
+    categoryFilter.addEventListener('change', renderProducts);
+    priceRange.addEventListener('input', renderProducts);
+
+    // Initial render
+    renderProducts();
+  </script>
+</body>
+</html>

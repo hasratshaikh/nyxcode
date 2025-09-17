@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .product-image {
+      flex: 1 1 400px;
+      max-width: 400px;
+      margin-right: 30px;
+    }
+
+    .product-image img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .product-details {
+      flex: 1 1 300px;
+    }
+
+    .product-title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 24px;
+      color: #e60000;
+      margin-bottom: 20px;
+    }
+
+    .product-description {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background-color: #e60000;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #b30000;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .product-image, .product-details {
+        margin: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="product-image">
+      <img src="https://via.placeholder.com/400x500" alt="Product Image" />
+    </div>
+    <div class="product-details">
+      <h1 class="product-title">Wedding Kurta - Royal Blue</h1>
+      <p class="product-price">₹2,499</p>
+      <p class="product-description">
+        Elevate your ethnic wardrobe with this royal blue wedding kurta. Crafted with rich fabric and exquisite embroidery, perfect for weddings, festivals, and special occasions.
+      </p>
+      <button class="btn" onclick="showOrderForm()">Order Now</button>
+    </div>
+  </div>
+
+  <div id="order-form" style="display:none; padding: 20px; max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <h2>Enter Your Details</h2>
+    <form>
+      <div style="margin-bottom: 15px;">
+        <label>Name:</label><br />
+        <input type="text" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;" />
+      </div>
+      <div style="margin-bottom: 15px;">
+        <label>Mobile Number:</label><br />
+        <input type="tel" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;" />
+      </div>
+      <div style="margin-bottom: 15px;">
+        <label>Address:</label><br />
+        <textarea required rows="4" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;"></textarea>
+      </div>
+      <button class="btn" type="submit">Place Order</button>
+    </form>
+  </div>
+
+  <script>
+    function showOrderForm() {
+      document.getElementById('order-form').style.display = 'block';
+      window.scrollTo({ top: document.getElementById('order-form').offsetTop, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>

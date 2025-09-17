@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Navbar with Cart Image</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 999;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      margin-left: 30px;
+    }
+
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo span {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      margin-right: 90px;
+    }
+
+    .nav-button:hover {
+      background-color: #e0484c;
+    }
+
+    /* Cart icon wrapper */
+    .cart-wrapper {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .cart-image {
+      width: 28px;
+      height: 28px;
+      margin-right: 40px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+      margin-right: 40px;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: #333;
+      margin: 4px 0;
+      transition: all 0.3s ease;
+    }
+
+    /* Mobile menu */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #fff;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        padding-bottom: 1rem;
+      }
+
+      .nav-links a,
+      .nav-button,
+      .cart-wrapper {
+        padding: 1rem 0;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+       .slider {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      position: relative;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: none;
+    }
+
+    /* Show desktop image on large screens */
+    @media screen and (min-width: 769px) {
+      .slide .desktop-img {
+        display: block;
+      }
+    }
+
+    /* Show mobile image on small screens */
+    @media screen and (max-width: 768px) {
+      .slide .mobile-img {
+        display: block;
+      }
+    }
+
+    .banner-button {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #e60000;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .banner-button:hover {
+      background-color: #b30000;
+      transform: translateX(-50%) scale(1.05);
+    }
+
+    .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      font-size: 28px;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+    }
+
+    .nav-button:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+        .category-section {
+      padding: 60px 20px;
+      text-align: center;
+      background-color: #f8f8f8;
+    }
+
+    .category-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 50px;
+      color: #111;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .category-card {
+      text-decoration: none;
+      color: #e20000;
+      transition: transform 0.3s ease;
+    }
+
+    .category-card:hover {
+      transform: scale(1.05);
+    }
+
+    .category-container {
+      background: #ffffff;
+      border: 2px solid #e2e2e2;
+      border-radius: 20px;
+      padding: 20px 10px;
+      box-shadow: 0 8px 20px rgba(255, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .category-card:hover .category-container {
+      border-color: #fe0000;
+      box-shadow: 0 12px 25px rgba(255, 217, 0, 0.1);
+    }
+
+    .category-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 15px;
+      border: 3px solid #ffe100;
+    }
+
+    .category-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .category-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #088197;
+    }
+
+    @media (max-width: 480px) {
+      .category-image {
+        width: 90px;
+        height: 90px;
+      }
+
+      .category-name {
+        font-size: 14px;
+      }
+
+      .category-container {
+        padding: 15px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo" onclick="goHome()">
+      <img src="logo.png" alt="Logo">
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="product.html">All Product</a>
+      <a href="#">About Us</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+
+      <!-- ✅ Custom Cart Image with Count -->
+      <div class="cart-wrapper" onclick="openCart()">
+        <img src="https://static.vecteezy.com/system/resources/previews/004/999/463/non_2x/shopping-cart-icon-illustration-free-vector.jpg" alt="Cart" class="cart-image" />
+        <span class="cart-count">0</span>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="slider" id="bannerSlider">
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <img src="slide banner.png" alt="Slide 1 Desktop" class="desktop-img">
+      <img src="slide mob.png" alt="Slide 1 Mobile" class="mobile-img">
+      <button class="banner-button">Shop Now</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <img src="wedding banner.png" alt="Slide 2 Desktop" class="desktop-img">
+      <img src="weddmob.png" alt="Slide 2 Mobile" class="mobile-img">
+      <button class="banner-button">Order Now</button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <img src="party ban.png" alt="Slide 3 Desktop" class="desktop-img">
+      <img src="mob.png" alt="Slide 3 Mobile" class="mobile-img">
+      <button class="banner-button">Explore Now</button>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="nav-button prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="nav-button next" onclick="changeSlide(1)">&#10095;</button>
+  </div>
+
+    <section class="category-section">
+    <h2 class="category-title">Shop by Category</h2>
+    <div class="category-grid">
+      <a href="products.html?category=new" class="category-card">
+        <div class="category-container">
+          <div class="category-image">
+            <img src="arrivals.png" alt="New Collection">
+          </div>
+          <div class="category-name">New Collection</div>
+        </div>
+      </a>
+      <a href="products.html?category=wedding" class="category-card">
+        <div class="category-container">
+          <div class="category-image">
+            <img src="wedding.png" alt="Wedding Sherwanis">
+          </div>
+          <div class="category-name">Wedding Sherwanis</div>
+        </div>
+      </a>
+      <a href="products.html?category=event" class="category-card">
+        <div class="category-container">
+          <div class="category-image">
+            <img src="event.png" alt="Event Kurta">
+          </div>
+          <div class="category-name">Event & Celebration</div>
+        </div>
+      </a>
+      <a href="products.html?category=party" class="category-card">
+        <div class="category-container">
+          <div class="category-image">
+            <img src="Party.png" alt="Party Kurta">
+          </div>
+          <div class="category-name">Party Kurta</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    function goHome() {
+      window.location.href = "index.html"; // change to your home URL
+    }
+
+    function orderNow() {
+      window.location.href = "order.html"; // change to your order page
+    }
+
+    function openCart() {
+      window.location.href = "cart.html"; // change to your cart page
+    }
+
+    function toggleMenu() {
+      const navLinks = document.getElementById("navLinks");
+      navLinks.classList.toggle("show");
+    }
+
+       let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) {
+          slide.classList.add("active");
+        }
+      });
+    }
+
+    function changeSlide(direction) {
+      currentSlide = (currentSlide + direction + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Auto Slide
+    setInterval(() => {
+      changeSlide(1);
+    }, 5000);
+  </script>
+  <script src="assets/js/main.js"></script>
+
+</body>
+</html>
